@@ -82,5 +82,9 @@ This surfaced while running `queens.lsp` (included), an N-queens
 solver written for IPLisp. With the workaround it runs clean:
 first 8-queens solution `(1 5 8 6 3 7 2 4)`, solution counts
 2 (n=4) and 4 (n=6), 7,455,344 IPL-V cycles. Counting all 92
-solutions for n=8 exhausts even a 3 GB heap; that part is the
-documented no-garbage-collector behaviour, not this bug.
+solutions for n=8 with that list-board version exhausts even a
+3 GB heap; that part is the documented no-garbage-collector
+behaviour, not this bug. A bitmask version that conses nothing
+in the search, `queens-bits.lsp` (transcript in
+`queens-bits.out`), does count all 92: 12,000,916 cycles under
+the same `--dynamic-space-size 3072` workaround.
